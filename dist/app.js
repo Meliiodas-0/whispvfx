@@ -31,6 +31,23 @@ const projects = {
     "credit": "Whisp VFX studio",
     "audio": "Silent reel"
   },
+  "lightning-hammer": {
+    "title": "Lightning Hammer",
+    "category": "Elemental / Unreal Engine",
+    "realm": "soul",
+    "image": "assets/reels/lightning-hammer.webp",
+    "video": "assets/reels/lightning-hammer.mp4",
+    "alt": "A glowing hammer and a bolt of violet lightning erupting through a ring of broken stone.",
+    "description": "The first swing cracks the ground beneath the target. A second strike sends black lightning up through the crater, lifting slabs of stone into the air.",
+    "tags": [
+      "Hammer strike",
+      "Black lightning",
+      "Ground fracture"
+    ],
+    "duration": "0:10",
+    "credit": "BlazeVFX",
+    "audio": "Silent reel"
+  },
   "spectral-serpent": {
     "title": "Spectral Serpent",
     "category": "Soul & magic / Unreal Engine",

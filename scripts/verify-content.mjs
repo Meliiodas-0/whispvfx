@@ -16,13 +16,14 @@ assert(html.includes('data-filter="all" aria-pressed="true"'), 'All work must op
 const projectButtons = [...html.matchAll(/<button class="project(?: [^"]+)?"[^>]*>/g)].map(m => m[0]);
 assert(projectButtons.every(button => !/\shidden(?:[ >])/.test(button)), 'Every reel must be visible initially');
 assert(!html.includes('show-all-projects') && !html.includes('data-filter="featured"'), 'The expand-all gate must stay removed');
+assert.deepEqual(cards.map(m => m[1]), Object.keys(projects), 'Gallery order must match reel navigation');
 const assets = new Set();
 let videoBytes = 0;
 let previewBytes = 0;
 for (const [id, project] of Object.entries(projects)) {
   assert(cards.some(m => m[1] === id), `Missing card: ${id}`);
   assert(project.title && project.alt && project.description && project.credit, `Incomplete content: ${id}`);
-  assert.equal(project.credit, 'Whisp VFX studio');
+  assert.equal(project.credit, id === 'lightning-hammer' ? 'BlazeVFX' : 'Whisp VFX studio');
   for (const path of [project.video, project.image, project.image.replace('.webp', '-thumb.webp')]) {
     assert(path.startsWith('assets/reels/') && !path.includes('..'), `Unexpected media path: ${path}`);
     const file = resolve(root, 'dist', path);
